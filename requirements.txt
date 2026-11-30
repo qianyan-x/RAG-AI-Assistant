@@ -1,0 +1,6 @@
+pymupdf
+sentence-transformers
+openai
+rank-bm25
+numpy
+streamlit
