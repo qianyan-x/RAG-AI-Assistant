@@ -24,11 +24,13 @@
 
 ```text
 RAG-AI-Assistant/
-├── app.py                 # 带图形界面的 Streamlit 网页版入口
-├── main.py                # 纯终端命令行运行的组装入口
-├── pdf_processor.py       # PDF 解析与滑动窗口切分模块
-├── retriever.py           # 双路检索与 RRF 融合模块
-├── llm_client.py          # 大模型 API 封装与多轮记忆模块
-├── config.py              # 全局配置（镜像环境、API 端点）
+├── core/                  # 核心重构模块
+│   ├── pdf_processor.py   # PDF 解析与切分
+│   ├── retriever.py       # 双路混合检索引擎
+│   ├── llm_client.py      # 大模型生成客户端
+│   └── config.py          # 参数配置
+├── legacy/                # 早期单文件版本（归档）
+├── app.py                 # Streamlit 网页版入口
+├── main.py                # 终端版入口
 ├── requirements.txt       # 依赖包列表
 └── README.md              # 项目说明文档
