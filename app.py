@@ -2,8 +2,6 @@ import os
 # 国内镜像防断网
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
-# ⚠️ 加上这行，强制离线，绝不允许它联网！
-os.environ["HF_HUB_OFFLINE"] = "1"
 
 import streamlit as st
 # '''
@@ -90,13 +88,20 @@ with st.sidebar:
 # '''
 @st.cache_resource(show_spinner="正在解析 PDF 并构建知识库...")
 def process_pdf(file_bytes):
-    # 读取 PDF,stream=file_bytes 直接把二进制数据传进去，filetype="pdf" 告诉 PyMuPDF 这是 PDF 格式
+    # 读取 PDF
     doc = pymupdf.open(stream=file_bytes, filetype="pdf")
     all_text = ""
     for page in doc:
         all_text += page.get_text("text") + "\n"
 
-    # 滑动窗口切分,这里和终端版rag_industry.py完全一样
+    # ================= 🚨 新增：正则清洗！！！ =================
+    # 1. 把 <EOS>、<pad> 这种乱码标记直接删掉
+    all_text = re.sub(r'<[^>]+>', '', all_text)
+    # 2. 把连续的换行和空格压缩成一个空格（让文本变连贯）
+    all_text = re.sub(r'\s+', ' ', all_text)
+    # ====================================================
+
+    # 滑动窗口切分
     def split_text(text, chunk_size=500, overlap=50):
         paragraphs = text.split('\n')
         chunks = []
@@ -112,8 +117,8 @@ def process_pdf(file_bytes):
 
     docs = split_text(all_text)
 
-    # 加载模型
-    model = SentenceTransformer('all-MiniLM-L6-v2')
+    # 加载模型 (注意：如果你的本地路径是 D:\my_multi_model，请保持那个绝对路径)
+    model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
     doc_vectors = model.encode(docs)
 
     # 构建 BM25

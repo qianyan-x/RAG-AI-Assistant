@@ -147,7 +147,7 @@ print(f"已切分为 {len(docs)} 个资料片段。")
 #这一部分是系统启动时的“建索引”阶段 --> 在用户提问前，先把所有的文档片段预先处理好，存在两种可快速的索引
 print("正在加载 Embedding 模型...")
 # 这里换成目前榜单极强的小模型（你可以换成 zh 版本）
-model = SentenceTransformer('all-MiniLM-L6-v2') #加载模型
+model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2') #加载模型
 #。encode()会批量把每一个片段转成384维向量
 #doc_vectors是一个numpy二维数组，形状（片段数，384)
 '''
