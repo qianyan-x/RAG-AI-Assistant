@@ -1,8 +1,9 @@
 if __name__ == '__main__':
     #1.导入需要的类
-    from pdf_processor import PDFProcessor
-    from retriever import HybridRetriever
-    from llm_client import DeepSeekClient
+    from core.pdf_processor import PDFProcessor
+    from core.retriever import HybridRetriever
+    from core.llm_client import DeepSeekClient
+    from core import config
 
     #2.实例化处理模块
     processor = PDFProcessor("Attention Is All You Need.pdf")
